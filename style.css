@@ -1,0 +1,835 @@
+/* Author: JY Huang
+Date: 2025.11.1
+File Name: styles.css
+*/
+
+/* CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: black; /* Set the background colour to black */
+    font-family: 'Roboto Slab', serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Francois One', sans-serif;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+p {
+    margin-bottom: 1rem;
+    word-wrap: break-word; /* 添加这行以确保长单词能自动换行 */
+}
+
+a {
+    transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+header {
+    background-color: #000;
+    padding: 1rem 0;
+    text-align: center;
+    z-index: 100;
+}
+
+header img.logo {
+    max-width: 80%;
+    width: 300px;
+    margin: 0 auto;
+    display: block;
+    height: auto;
+}
+
+/* Top Navigation Styles */
+.top-nav {
+    background-color: #000;
+    padding: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item {
+    margin: 0 5px;
+}
+
+.nav-link {
+    display: block;
+    padding: 20px 15px;
+    color: #cccccc !important;
+    font-family: 'Francois One', sans-serif;
+    font-size: 1em;
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    color: #0077cc !important;
+    text-decoration: none;
+}
+
+.nav-link.active {
+    color: #ffffff !important;
+    font-weight: bold;
+    background-color: #0077cc;
+}
+
+.book-button {
+    background-color: #ff6b00 !important;
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+    margin-left: 10px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Francois One', sans-serif;
+    font-size: 1em;
+}
+
+.book-button:hover {
+    background-color: #e55e00 !important;
+    color: #fff !important;
+    text-decoration: none !important;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 10;
+}
+
+.hamburger-line {
+    width: 100%;
+    height: 3px;
+    background: #fff;
+    transition: all 0.3s linear;
+    position: relative;
+    transform-origin: center;
+}
+
+/* Second Navigation (hidden by default, may be used for specific layouts) */
+nav:nth-of-type(2) {
+    display: none;
+}
+
+/* Navigation link base styling */
+a {
+    color: #0077cc;
+    text-decoration: none;
+    transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+a:hover {
+    color: #005fa3;
+    text-decoration: underline;
+}
+
+a:visited {
+    color: #0077cc;
+}
+
+/* Remove the default list style (bullets) from unordered lists */
+ul {
+    list-style-type: none;  /* Remove bullet points */
+    padding-left: 0;  /* Remove left padding */
+}
+
+/* Optional: Add custom styling for list items if needed */
+ul li {
+    margin-bottom: 10px;  /* Add space between list items */
+}
+
+/* Main content */
+main {
+    clear: both;
+    background-color: #fff;
+    padding: 2% 5%;
+    font-size: clamp(1rem, 1.1vw, 1.25em);
+    font-family: 'Roboto Slab', serif;
+    min-height: 70vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-radius: 8px 8px 0 0;
+    word-wrap: break-word; /* 确保长文本能正确换行 */
+}
+
+/* Universal image styling */
+img {
+    max-width: 100%;
+    display: block;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+img:hover {
+    transform: scale(1.02);
+}
+
+/* Footer */
+footer {
+    background-color: #000;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+footer p {
+    font-size: clamp(0.75rem, 0.9vw, 1rem);
+    text-align: center;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+footer p a {
+    color: #fff;
+    text-decoration: none;
+}
+
+footer p a:hover {
+    color: #0077cc;
+    text-decoration: underline;
+}
+
+.round {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Style for the contact page */
+#contact {
+    text-align: center;
+    padding: 2%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.contact-item strong, .contact-item a {
+    color: #ffd700;  /* Yellow color for numbers and strong text */
+}
+
+/* Styling for each contact item */
+.contact-item {
+    background-color: #404040;  /* Gray background */
+    padding: 1.5rem;
+    margin: 1rem auto;
+    width: 30%;  /* Adjust width */
+    text-align: center;
+    border-radius: 5px;  /* Rounded corners */
+    display: block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-width: 250px;
+}
+
+.contact-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.contact-item a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.25em;
+    display: block;
+}
+
+.contact-item p {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.25em;
+    display: block;
+    margin-bottom: 0;
+}
+
+.contact-item a:hover {
+    color: #0077cc;
+    text-decoration: underline;
+}
+
+.action {
+    font-size: 1.35em;
+    color: #666600;
+    font-weight: bold;
+    display: inline-block;
+    padding: 0.5em;
+}
+
+/* Style for telephone link */
+.tel-link {
+    background-color: #404040;
+    padding: 1.5%;
+    margin: 1em auto;
+    width: 60%;
+    text-align: center;
+    border-radius: 5px;
+    transition: transform 0.3s ease;
+}
+
+.tel-link:hover {
+    transform: scale(1.05);
+}
+
+.tel-link a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.25em;
+    display: block;
+}
+
+.tel-link a:hover {
+    color: #0077cc;
+    text-decoration: underline;
+}
+
+/* Mobile-friendly styles */
+.mobile {
+    display: block;
+}
+
+.tablet-desktop {
+    display: none;
+}
+
+/* Utility classes */
+.text-center {
+    text-align: center;
+}
+
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+
+.p-1 { padding: 0.5rem; }
+.p-2 { padding: 1rem; }
+.p-3 { padding: 1.5rem; }
+.p-4 { padding: 2rem; }
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.team-member-img {
+    width: 200px;  /* Set a fixed width for all team images */
+    height: 200px; /* Set a fixed height for all team images */
+    object-fit: cover; /* Ensure images cover the area without distortion */
+    border-radius: 50%; /* Optional: Add rounded corners for a circular look */
+    margin: 0 auto;  /* Center images horizontally */
+    display: block;  /* Ensure the image is displayed as a block-level element */
+}
+
+/* Mobile Menu Styles */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        flex-direction: column;
+        background-color: #000;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+        padding: 80px 0 20px;
+        margin: 0;
+        height: 100vh;
+        overflow-y: auto;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-item {
+        margin: 10px 0;
+    }
+
+    .nav-link {
+        padding: 15px;
+        display: block;
+        font-size: 1.2em;
+    }
+
+    .book-button {
+        margin: 20px auto;
+        width: 80%;
+        padding: 15px;
+    }
+}
+
+/* Media Query for Tablet Viewport */
+@media screen and (min-width: 630px) {
+    .tablet-desktop {
+        display: block;
+    }
+    .mobile {
+        display: none;
+    }
+
+    header {
+        padding-bottom: 2%;
+    }
+
+    header img.logo {
+        max-width: 90%;
+        margin: 0 auto;
+        display: block;
+    }
+    
+    /* Contact items in a row on tablet */
+    #contact {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 1rem;
+    }
+    
+    .contact-item {
+        width: calc(50% - 1rem);
+        min-width: 280px;
+    }
+}
+
+/* Media Query for Desktop Viewport */
+@media screen and (min-width: 769px) {
+    /* Desktop Viewport: Style rule for header */
+    header {
+        width: 25%;
+        float: left;
+        padding-bottom: 0;
+        min-height: 150px;
+    }
+    
+    header img.logo {
+        max-width: 90%;
+        margin: 0 auto;
+        display: block;
+    }
+
+    /* Desktop Viewport: Style rules for nav area */
+    nav {
+        float: right;
+        width: 70%;
+        margin: 2em 1em 0 0;
+    }
+
+    nav ul, nav ol {
+        text-align: right;
+    }
+
+    nav li {
+        border: none;
+        margin-right: 0;
+    }
+
+    nav a {
+        padding: 0.5em 1em;
+    }
+
+    /* Clear float for main content */
+    main {
+        clear: both;
+    }
+
+    /* Main h1 size for desktop */
+    main h1 {
+        font-size: clamp(1.8em, 3vw, 2.5em);
+    }
+    
+    /* Contact items in a row on desktop */
+    .contact-item {
+        width: calc(33.333% - 1rem);
+        min-width: 250px;
+    }
+}
+
+/* Media Query for Large Desktop Viewport */
+@media screen and (min-width: 1200px) {
+    main {
+        padding: 2% 8%;
+    }
+    
+    header img.logo {
+        max-width: 80%;
+    }
+    
+    .contact-item {
+        width: calc(25% - 1rem);
+        min-width: 200px;
+    }
+}
+
+/* About page image restriction */
+#about-image img {
+    max-width: 100%;    /* Ensure image does not overflow its container */
+    height: auto;      /* Maintain aspect ratio */
+    width: 70%;        /* Limit width to 70% of the container on mobile */
+    margin: 0 auto;
+    display: block;
+    border-radius: 8px; /* Optional: Add rounded corners for aesthetics */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* About page image on larger screens */
+@media screen and (min-width: 768px) {
+    #about-image img {
+        width: 50%;        /* Limit width to 50% of the container on desktop */
+        max-width: 500px;
+    }
+}
+
+/* Team page styling */
+#team img {
+    width: 80%;            /* Limit width to 80% of the container */
+    height: auto;          /* Maintain aspect ratio */
+    max-height: 250px;     /* Optionally, restrict the height */
+    margin: 0 auto;        /* Center the image */
+    display: block;        /* Ensure it's displayed as a block element */
+    border-radius: 8px;    /* Optional: Add rounded corners for aesthetics */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.team-member-img {
+    width: 200px;  /* Set a fixed width for all team images */
+    height: 200px; /* Set a fixed height for all team images */
+    object-fit: cover; /* Ensure images cover the area without distortion */
+    border-radius: 50%; /* Optional: Add rounded corners for a circular look */
+    margin: 0 auto;
+    display: block;
+    border: 4px solid #0077cc;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Article page image styling */
+#articles img {
+    width: 100%;           /* Ensure the image takes up the full width of its container */
+    height: auto;          /* Maintain aspect ratio */
+    max-width: 100%;       /* Prevent images from exceeding the container width */
+    max-height: 300px;     /* Set a max height to prevent images from being too tall */
+    margin: 0 auto;
+    display: block;
+    object-fit: cover;     /* Cover the container while preserving aspect ratio */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Main content enhancements */
+#intro {
+    text-align: center;
+    padding: 2rem;
+}
+
+#intro h1 {
+    color: #0077cc;
+    margin-bottom: 1.5rem;
+}
+
+#intro p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Services section */
+.services {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.service-card {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    width: 250px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card h3 {
+    color: #0077cc;
+    margin-bottom: 1rem;
+}
+
+.service-card p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Call to action section */
+.cta-section {
+    background-color: #0077cc;
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+    margin: 2rem 0;
+    border-radius: 8px;
+}
+
+.cta-section h2 {
+    margin-bottom: 1rem;
+}
+
+.cta-button {
+    background-color: #ff6b00;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+    text-decoration: none !important;
+    display: inline-block;
+}
+
+.cta-button:hover {
+    background-color: #e55e00;
+    color: white !important;
+    text-decoration: none !important;
+}
+
+/* Technologies section */
+#technologies-preview {
+    background-color: #f8f9fa;
+    padding: 2rem;
+    margin: 2rem 0;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#technologies-preview h2 {
+    color: #0077cc;
+    margin-bottom: 1rem;
+}
+
+#technologies-preview p {
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+    color: #666;
+}
+
+.learn-more {
+    color: #0077cc;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.learn-more:hover {
+    color: #005fa3;
+    text-decoration: underline;
+}
+
+/* Announcements section */
+#announcements {
+    background-color: #fff3cd;
+    padding: 2rem;
+    margin: 2rem 0;
+    border-radius: 8px;
+    border-left: 4px solid #ffc107;
+}
+
+#announcements h2 {
+    color: #856404;
+    margin-bottom: 1rem;
+}
+
+#announcements ul {
+    list-style-type: disc;
+    padding-left: 2rem;
+}
+
+#announcements li {
+    margin-bottom: 0.5rem;
+    color: #666;
+}
+
+/* Form styling */
+form {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    word-wrap: break-word; /* 确保表单中的文本能正确换行 */
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+form button {
+    background-color: #0077cc;
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #005a9e;
+}
+
+/* Responsive media queries for mobile */
+@media screen and (max-width: 768px) {
+    /* Article images on mobile */
+    #articles img {
+        width: 90%;
+        max-height: 200px;
+    }
+    
+    /* Team member images on mobile */
+    .team-member-img {
+        width: 150px;
+        height: 150px;
+    }
+    
+    /* Form on mobile */
+    form {
+        padding: 1rem;
+        margin: 0 1rem;
+    }
+    
+    form input, form select, form textarea {
+        padding: 0.5rem;
+    }
+    
+    form button {
+        padding: 0.75rem 1.5rem;
+        width: 100%;
+    }
+}
+
+/* Small mobile optimization */
+@media screen and (max-width: 480px) {
+    main {
+        padding: 2% 3%;
+        font-size: 0.95rem;
+    }
+    
+    header img.logo {
+        max-width: 95%;
+    }
+    
+    nav li {
+        font-size: 1rem;
+    }
+    
+    .team-member-img {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .contact-item {
+        width: 90%;
+    }
+}
+
+/* Additional responsive classes */
+@media screen and (min-width: 768px) {
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+}
+
+/* Animations and transitions */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+/* Print styles */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+    }
+    
+    header, nav, footer {
+        display: none;
+    }
+    
+    main {
+        padding: 0;
+        max-width: 100%;
+    }
+}

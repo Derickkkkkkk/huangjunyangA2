@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Appointment - 100SMILES Dental Care</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- All styles now moved to external CSS file -->
+</head>
+<body>
+  <div id="container">
+
+    <!-- ===== TOP NAVIGATION ===== -->
+    <nav class="top-nav">
+      <div class="nav-container">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+          <li class="nav-item"><a href="articles.html" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="team.html" class="nav-link">Our Team</a></li>
+          <li class="nav-item"><a href="articles.html" class="nav-link">Advanced Technologies</a></li>
+          <li class="nav-item"><a href="booking.html" class="nav-link book-button">Booking System</a></li>
+          <li class="nav-item"><a href="articles.html" class="nav-link">Promotions</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
+        </ul>
+        
+        <button class="hamburger">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+      <a href="index.html">
+        <img src="logo.jpeg" loading="lazy" alt="100SMILES Dental Care Logo" class="logo">
+      </a>
+    </header>
+
+    <!-- ===== NAVIGATION (Hidden on desktop, visible on mobile) ===== -->
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="team.html">Our Team</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="booking.html" class="active">Book Appointment</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+      <section id="booking">
+        <h1>Book Your Appointment Online</h1>
+        <p>Thank you for choosing 100SMILES Dental Care. Please fill out the form below to schedule your appointment. We will confirm your booking shortly.</p>
+        
+        <div class="booking-form">
+          <form id="appointmentForm" action="#" method="post">
+            <!-- Personal Information -->
+            <h2>Personal Information</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email address">
+              </div>
+              <div class="form-group">
+                <label for="age">Age Group</label>
+                <select id="age" name="age">
+                  <option value="">Select your age group</option>
+                  <option value="child">Child (0-12)</option>
+                  <option value="teen">Teen (13-18)</option>
+                  <option value="adult">Adult (19-64)</option>
+                  <option value="senior">Senior (65+)</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Appointment Details -->
+            <h2>Appointment Details</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="appointmentType">Appointment Type *</label>
+                <select id="appointmentType" name="appointmentType" required>
+                  <option value="">Select appointment type</option>
+                  <option value="checkup">Regular Check-up</option>
+                  <option value="cleaning">Teeth Cleaning</option>
+                  <option value="filling">Tooth Filling</option>
+                  <option value="extraction">Tooth Extraction</option>
+                  <option value="rootcanal">Root Canal Treatment</option>
+                  <option value="whitening">Teeth Whitening</option>
+                  <option value="implant">Dental Implant Consultation</option>
+                  <option value="ortho">Orthodontic Consultation</option>
+                  <option value="emergency">Emergency Treatment</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="preferredDoctor">Preferred Dentist</label>
+                <select id="preferredDoctor" name="preferredDoctor">
+                  <option value="">No preference</option>
+                  <option value="dr_smith">Dr. Smith</option>
+                  <option value="dr_jones">Dr. Jones</option>
+                  <option value="dr_williams">Dr. Williams</option>
+                  <option value="dr_brown">Dr. Brown</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="appointmentDate">Preferred Date *</label>
+                <input type="date" id="appointmentDate" name="appointmentDate" required lang="en">
+              </div>
+              <div class="form-group">
+                <label for="appointmentTime">Preferred Time *</label>
+                <input type="time" id="appointmentTime" name="appointmentTime" required>
+              </div>
+            </div>
+            
+            <!-- Additional Information -->
+            <h2>Additional Information</h2>
+            <div class="form-group">
+              <label for="message">Special Requests or Comments</label>
+              <textarea id="message" name="message" placeholder="Please let us know if you have any special requirements or concerns"></textarea>
+            </div>
+            
+            <div class="form-checkbox">
+              <input type="checkbox" id="firstVisit" name="firstVisit">
+              <label for="firstVisit">This is my first visit to 100SMILES Dental Care</label>
+            </div>
+            
+            <div class="form-checkbox">
+              <input type="checkbox" id="privacyPolicy" name="privacyPolicy" required>
+              <label for="privacyPolicy">I agree to the privacy policy and terms of service *</label>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="submit-button">Book Appointment</button>
+          </form>
+        </div>
+        
+        <div class="booking-info">
+          <h2>Booking Information</h2>
+          <p>After submitting your request, you will receive a confirmation email with your appointment details.</p>
+          <p>If you need to reschedule or cancel your appointment, please call us at 07 5000 5599 at least 24 hours before your scheduled time.</p>
+          <ul>
+            <li>New patients: Please arrive 15 minutes early to complete registration forms</li>
+            <li>Bring your health insurance card, if applicable</li>
+            <li>For emergency appointments, please call us directly</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2025 100SMILES Dental Care. All Rights Reserved.</p>
+    <p><a href="mailto:info@100smilesdental.com">info@100smilesdental.com</a></p>
+  </footer>
+
+  <script>
+    // Navigation hamburger menu functionality
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      
+      // Hamburger animation
+      const lines = hamburger.querySelectorAll('.hamburger-line');
+      if (navMenu.classList.contains('active')) {
+        lines[0].style.transform = 'translateY(9px) rotate(45deg)';
+        lines[1].style.opacity = '0';
+        lines[2].style.transform = 'translateY(-9px) rotate(-45deg)';
+      } else {
+        lines[0].style.transform = 'none';
+        lines[1].style.opacity = '1';
+        lines[2].style.transform = 'none';
+      }
+    });
+
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        const lines = hamburger.querySelectorAll('.hamburger-line');
+        lines[0].style.transform = 'none';
+        lines[1].style.opacity = '1';
+        lines[2].style.transform = 'none';
+      });
+    });
+
+    // Form validation for appointment booking
+    document.addEventListener('DOMContentLoaded', function() {
+      const appointmentForm = document.getElementById('appointmentForm');
+      
+      // Add event listener for form submission
+      appointmentForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        if (validateForm()) {
+          // Show success message
+          showSuccessMessage();
+          // Reset form
+          appointmentForm.reset();
+        }
+      });
+
+      // Add real-time validation for each input field
+      const inputs = appointmentForm.querySelectorAll('input, select, textarea');
+      inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+          validateField(this);
+        });
+        
+        input.addEventListener('input', function() {
+          // Remove error message when user starts typing
+          const errorElement = this.parentElement.querySelector('.error-message');
+          if (errorElement) {
+            errorElement.remove();
+          }
+          this.classList.remove('error');
+        });
+      });
+
+      // Function to validate the entire form
+      function validateForm() {
+        let isValid = true;
+        
+        // Validate all required fields
+        const requiredFields = appointmentForm.querySelectorAll('[required]');
+        requiredFields.forEach(field => {
+          if (!validateField(field)) {
+            isValid = false;
+          }
+        });
+        
+        return isValid;
+      }
+
+      // Function to validate individual field
+      function validateField(field) {
+        let isValid = true;
+        const fieldName = field.id;
+        const fieldValue = field.value.trim();
+        const fieldType = field.type;
+        
+        // Remove previous error message if exists
+        const errorElement = field.parentElement.querySelector('.error-message');
+        if (errorElement) {
+          errorElement.remove();
+        }
+        field.classList.remove('error');
+        
+        // Check if field is required and empty
+        if (field.required && fieldValue === '') {
+          isValid = false;
+          showError(field, 'This field is required');
+          return isValid;
+        }
+        
+        // Validate based on field type
+        switch (fieldName) {
+          case 'fullName':
+            if (fieldValue !== '' && fieldValue.length < 2) {
+              isValid = false;
+              showError(field, 'Name must be at least 2 characters');
+            }
+            break;
+          
+          case 'phone':
+            // Simple phone number validation (Australia format)
+            const phonePattern = /^\(?([0-9]{3})\)?[-.\s]?([0-9]{3})[-.\s]?([0-9]{4})$/;
+            if (fieldValue !== '' && !phonePattern.test(fieldValue)) {
+              isValid = false;
+              showError(field, 'Please enter a valid phone number');
+            }
+            break;
+          
+          case 'email':
+            // Email validation
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (fieldValue !== '' && !emailPattern.test(fieldValue)) {
+              isValid = false;
+              showError(field, 'Please enter a valid email address');
+            }
+            break;
+          
+          case 'appointmentDate':
+            // Ensure date is not in the past
+            const selectedDate = new Date(fieldValue);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (selectedDate < today) {
+              isValid = false;
+              showError(field, 'Cannot select a date in the past');
+            }
+            break;
+          
+          case 'appointmentTime':
+            // Validate time based on business hours (if date is today)
+            if (fieldValue !== '') {
+              const dateField = document.getElementById('appointmentDate');
+              if (dateField.value) {
+                const selectedDate = new Date(dateField.value);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                if (selectedDate.getTime() === today.getTime()) {
+                  const [hours, minutes] = fieldValue.split(':').map(Number);
+                  const now = new Date();
+                  const currentHour = now.getHours();
+                  const currentMinute = now.getMinutes();
+                  
+                  // Cannot book appointments in the next hour
+                  if (hours <= currentHour || (hours === currentHour + 1 && minutes < currentMinute)) {
+                    isValid = false;
+                    showError(field, 'Cannot book appointments within the next hour');
+                  }
+                }
+                
+                // Check if time is within business hours (9 AM - 5 PM)
+                const [hours] = fieldValue.split(':').map(Number);
+                if (hours < 9 || hours >= 17) {
+                  isValid = false;
+                  showError(field, 'Our business hours are 9:00 AM - 5:00 PM');
+                }
+              }
+            }
+            break;
+        }
+        
+        return isValid;
+      }
+
+      // Function to display error message
+      function showError(field, message) {
+        // Create error message element
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error-message';
+        errorDiv.textContent = message;
+        
+        // Add error styling
+        errorDiv.style.color = 'red';
+        errorDiv.style.fontSize = '0.875rem';
+        errorDiv.style.marginTop = '5px';
+        
+        // Add error class to input field
+        field.classList.add('error');
+        field.style.borderColor = 'red';
+        
+        // Append error message after the field
+        field.parentNode.appendChild(errorDiv);
+      }
+
+      // Function to show success message
+      function showSuccessMessage() {
+        // Create overlay
+        const overlay = document.createElement('div');
+        overlay.style.position = 'fixed';
+        overlay.style.top = '0';
+        overlay.style.left = '0';
+        overlay.style.width = '100%';
+        overlay.style.height = '100%';
+        overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+        overlay.style.display = 'flex';
+        overlay.style.justifyContent = 'center';
+        overlay.style.alignItems = 'center';
+        overlay.style.zIndex = '1000';
+        
+        // Create success message box
+        const successBox = document.createElement('div');
+        successBox.style.backgroundColor = 'white';
+        successBox.style.padding = '2rem';
+        successBox.style.borderRadius = '8px';
+        successBox.style.textAlign = 'center';
+        successBox.style.maxWidth = '500px';
+        successBox.style.width = '90%';
+        
+        // Add success content
+        successBox.innerHTML = `
+          <h2 style="color: #4CAF50; margin-bottom: 1rem;">Appointment Request Successful!</h2>
+          <p>Thank you for booking with 100SMILES Dental Care.</p>
+          <p>We will send a confirmation email shortly.</p>
+          <button id="closeSuccess" style="
+            background-color: #0077cc;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+          ">Close</button>
+        `;
+        
+        // Append success box to overlay
+        overlay.appendChild(successBox);
+        
+        // Add overlay to body
+        document.body.appendChild(overlay);
+        
+        // Close button functionality
+        document.getElementById('closeSuccess').addEventListener('click', function() {
+          document.body.removeChild(overlay);
+        });
+        
+        // Close on click outside
+        overlay.addEventListener('click', function(e) {
+          if (e.target === overlay) {
+            document.body.removeChild(overlay);
+          }
+        });
+      }
+
+      // Set minimum date for appointment date field to today
+      const dateField = document.getElementById('appointmentDate');
+      const today = new Date().toISOString().split('T')[0];
+      dateField.min = today;
+    });
+  </script>
+</body>
+</html>

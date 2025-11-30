@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>100SMILES Dental Care</title>
+  <link rel="stylesheet" href="style.css"> 
+  <!-- All styles now moved to external CSS file -->
+</head>
+<body>
+  <div id="container">
+
+    <!-- ===== TOP NAVIGATION ===== -->
+    <nav class="top-nav">
+      <div class="nav-container">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+          <li class="nav-item"><a href="articles.html" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="team.html" class="nav-link">Our Team</a></li>
+          <li class="nav-item"><a href="articles.html" class="nav-link">Advanced Technologies</a></li>
+          <li class="nav-item"><a href="booking.html" class="nav-link book-button">Booking System</a></li>
+          <li class="nav-item"><a href="articles.html" class="nav-link">Promotions</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
+        </ul>
+        <button class="hamburger">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+    <header>
+      <a href="index.html">
+        <img src="logo.jpeg" loading="lazy" alt="100SMILES Dental Care Logo" class="logo">
+      </a>
+    </header>
+
+    <!-- ===== NAVIGATION (Hidden on desktop, visible on mobile) ===== -->
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="team.html">Our Team</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+      <section id="intro">
+        <h1>Welcome to 100SMILES Dental Care</h1>
+        <p>A modern dental care facility located at 33 Fantail St. in Razole for over three decades, our roots in the community run deep. Our unwavering dedication is to provide the best possible dental care for our patients. With over 50 years of experience in dental care, we pride ourselves on offering friendly, reliable, and compassionate services.</p>
+        <p>At 100SMILES Dental Care, we understand the diverse needs of our clients, and that's why we offer a comprehensive range of dental services. From routine wellness check-ups and cleanings to dental implants, orthodontics, and cosmetic dentistry, we provide a full spectrum of preventive and restorative care to keep your smile healthy and beautiful.</p>
+      </section>
+      
+      <section class="services">
+        <div class="service-card">
+          <h3>General Dentistry</h3>
+          <p>Comprehensive dental care for the whole family including check-ups, cleanings, and fillings. Our experienced dentists are well-equipped to handle common dental issues.</p>
+        </div>
+        <div class="service-card">
+          <h3>Cosmetic Dentistry</h3>
+          <p>Enhance your smile with our cosmetic procedures including whitening, veneers, and other aesthetic treatments.</p>
+        </div>
+        <div class="service-card">
+          <h3>Orthodontics</h3>
+          <p>Straighten your teeth with our advanced orthodontic treatments for all ages, provided by our specialist Dr. Johanna Grey.</p>
+        </div>
+        <div class="service-card">
+          <h3>Pediatric Dentistry</h3>
+          <p>Specialized dental care for children in a comfortable and friendly environment, provided by our pediatric dentist Dr. Emily Carter.</p>
+        </div>
+      </section>
+      
+      <section id="technologies-preview">
+        <h2>Advanced Dental Technologies</h2>
+        <p>At 100SMILES Dental Care, we are committed to staying at the forefront of dental technology to provide our patients with the best possible care. Our modern equipment includes Digital X-Rays, Intraoral Cameras, Laser Dentistry, CAD/CAM Technology, 3D Printing, and Teledentistry services.</p>
+        <a href="#technologies" class="learn-more">Learn More About Our Technologies</a>
+      </section>
+      
+      <section id="announcements">
+        <h2>Special Announcements</h2>
+        <ul>
+          <li>25% discount on your next dental visit when you book through our online booking form!</li>
+          <li>Join us for a free dental checkup on Saturday 5th July, starting at 9 am*</li>
+          <li>Until April 30, enjoy a 10% discount on your Annual Dental Check-Up at 100SMILES Dental Care*</li>
+        </ul>
+      </section>
+      
+      <section class="cta-section">
+        <h2>Ready to Transform Your Smile?</h2>
+        <p>We are thrilled to introduce our new online booking system, making appointment scheduling more convenient than ever.</p>
+        <a href="booking.html" class="cta-button">Book Appointment Now</a>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2025 100SMILES Dental Care. All Rights Reserved.</p>
+    <p><a href="mailto:info@100smilesdental.com">info@100smilesdental.com</a></p>
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      
+      // Hamburger animation
+      const lines = hamburger.querySelectorAll('.hamburger-line');
+      if (navMenu.classList.contains('active')) {
+        lines[0].style.transform = 'translateY(9px) rotate(45deg)';
+        lines[1].style.opacity = '0';
+        lines[2].style.transform = 'translateY(-9px) rotate(-45deg)';
+      } else {
+        lines[0].style.transform = 'none';
+        lines[1].style.opacity = '1';
+        lines[2].style.transform = 'none';
+      }
+    });
+
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        const lines = hamburger.querySelectorAll('.hamburger-line');
+        lines[0].style.transform = 'none';
+        lines[1].style.opacity = '1';
+        lines[2].style.transform = 'none';
+      });
+    });
+  </script>
+</body>
+</html>

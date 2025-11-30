@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact - 100SMILES Dental Care</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- All styles now moved to external CSS file -->
+</head>
+<body>
+  <div id="container">
+
+    <!-- ===== TOP NAVIGATION ===== -->
+    <nav class="top-nav">
+      <div class="nav-container">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+          <li class="nav-item"><a href="articles.html" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="team.html" class="nav-link">Our Team</a></li>
+          <li class="nav-item"><a href="articles.html" class="nav-link">Advanced Technologies</a></li>
+          <li class="nav-item"><a href="booking.html" class="nav-link book-button">Booking System</a></li>
+          <li class="nav-item"><a href="articles.html" class="nav-link">Promotions</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
+        </ul>
+        
+        <button class="hamburger">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+      <a href="index.html">
+        <img src="logo.jpeg" loading="lazy" alt="100SMILES Dental Care Logo" class="logo">
+      </a>
+    </header>
+
+    <!-- ===== NAVIGATION (Hidden on desktop, visible on mobile) ===== -->
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="team.html">Our Team</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+      <section id="contact">
+        <h1>Contact Us</h1>
+        
+        <h2>Our Contact Information</h2>
+        <p>If you have any questions or need further assistance, feel free to reach out to us:</p>
+        
+        <div class="contact-item">
+          <strong>Phone:</strong> <p>07 5000 5599</p>
+        </div>
+        <div class="contact-item">
+          <strong>Fax:</strong> <p>07 4567 9999</p>
+        </div>
+        <div class="contact-item">
+          <strong>Address:</strong> <p>33 Fantail Street, Razole, Queensland</p>
+        </div>
+        <div class="contact-item">
+          <strong>Email:</strong> <a href="mailto:info@100smilesdental.com">info@100smilesdental.com</a>
+        </div>
+
+        <div class="trading-hours">
+          <h2>Our Trading Hours</h2>
+          <ul>
+            <li><strong>Monday:</strong> <span>8:30am - 6:30pm</span></li>
+            <li><strong>Tuesday:</strong> <span>8:30am - 6:30pm</span></li>
+            <li><strong>Wednesday:</strong> <span>8:30am - 6:30pm</span></li>
+            <li><strong>Thursday:</strong> <span>8:30am - 6:30pm</span></li>
+            <li><strong>Friday:</strong> <span>8:30am - 6:30pm</span></li>
+            <li><strong>Saturday:</strong> <span>8:30am - 1:00pm</span></li>
+            <li><strong>Sunday:</strong> <span>8:30am - 1:00pm</span></li>
+          </ul>
+        </div>
+
+        <div class="directions">
+          <h2>Get Directions</h2>
+          <p>We're conveniently located at 33 Fantail Street, Razole, Queensland. <a href="#" onclick="alert('You would be redirected to Google Maps.'); return false;">View map and get directions</a>.</p>
+        </div>
+
+        <div class="announcements">
+          <h2>Latest Announcements</h2>
+          <ul>
+            <li><strong>New Online Booking System:</strong> We're excited to announce our new online booking system for your convenience!</li>
+            <li><strong>Free Trial Offer:</strong> Get a free dental check-up trial as a special offer for new clients.</li>
+            <li><strong>20% Discount:</strong> 20% off your first dental visit when you book through our online system!</li>
+            <li><strong>Annual Dental Check-Up Discount:</strong> 10% off your Annual Dental Check-Up at 100SMILES Dental Care, valid until March 31st.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2025 100SMILES Dental Care. All Rights Reserved.</p>
+    <p><a href="mailto:info@100smilesdental.com">info@100smilesdental.com</a></p>
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      
+      // Hamburger animation
+      const lines = hamburger.querySelectorAll('.hamburger-line');
+      if (navMenu.classList.contains('active')) {
+        lines[0].style.transform = 'translateY(9px) rotate(45deg)';
+        lines[1].style.opacity = '0';
+        lines[2].style.transform = 'translateY(-9px) rotate(-45deg)';
+      } else {
+        lines[0].style.transform = 'none';
+        lines[1].style.opacity = '1';
+        lines[2].style.transform = 'none';
+      }
+    });
+
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        const lines = hamburger.querySelectorAll('.hamburger-line');
+        lines[0].style.transform = 'none';
+        lines[1].style.opacity = '1';
+        lines[2].style.transform = 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>
